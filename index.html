@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ec4899">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CloudClear Pink">
+<meta name="description" content="CloudClear Pink: Maegan's private vape-free tracker. Live timer, breathing help, mood check-in, health timeline and money saved. All data stays on her phone.">
+<title>CloudClear Pink: Maegan's Vape-Free Tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%23ec4899'/%3E%3Ccircle cx='256' cy='256' r='150' fill='%23db2777' opacity='0.35'/%3E%3Cpath d='M170 310c-34 0-62-26-62-59 0-29 21-53 49-58 10-44 49-77 97-77 54 0 99 43 101 97 30 6 53 32 53 64 0 36-29 65-65 65H170z' fill='none' stroke='%23fff0f6' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M214 258l28 28 58-64' fill='none' stroke='%23fbcfe8' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%23ec4899'/%3E%3Ccircle cx='256' cy='256' r='150' fill='%23db2777' opacity='0.35'/%3E%3Cpath d='M170 310c-34 0-62-26-62-59 0-29 21-53 49-58 10-44 49-77 97-77 54 0 99 43 101 97 30 6 53 32 53 64 0 36-29 65-65 65H170z' fill='none' stroke='%23fff0f6' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M214 258l28 28 58-64' fill='none' stroke='%23fbcfe8' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CloudClear%20Vape-Free%20Tracker%22%2C%22short_name%22%3A%22CloudClear%22%2C%22description%22%3A%22Calm%20vape-free%20tracker%20with%20live%20timer%20and%20health%20timeline%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23001801%22%2C%22theme_color%22%3A%22%23ec4899%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27118%27%2520fill%3D%27%2523ec4899%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%27150%27%2520fill%3D%27%2523db2777%27%2520opacity%3D%270.35%27%2F%253E%253Cpath%2520d%3D%27M170%2520310c-34%25200-62-26-62-59%25200-29%252021-53%252049-58%252010-44%252049-77%252097-77%252054%25200%252099%252043%2520101%252097%252030%25206%252053%252032%252053%252064%25200%252036-29%252065-65%252065H170z%27%2520fill%3D%27none%27%2520stroke%3D%27%2523fff0f6%27%2520stroke-width%3D%2726%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<style>
+:root{
+  --bg0:#fff0f6; --bg1:#fce7f3; --bg2:#fbcfe8;
+  --teal:#ec4899; --teal2:#db2777; --mint:#be185d; --ink:#4a1030; --muted:#9d5c7a;
+  --coral:#f472b6; --gold:#f59e0b; --card:rgba(255,255,255,.78); --card2:rgba(255,241,246,.88);
+  --line:rgba(219,39,119,.18); --line2:rgba(219,39,119,.35);
+  --accent:#ec4899; --accent-soft:rgba(236,72,153,.15); --accent-border:rgba(236,72,153,.45);
+  --radius:22px; --tap:52px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink);
+  background:radial-gradient(120% 60% at 50% -10%, #fbcfe8 0%, var(--bg1) 32%, var(--bg0) 78%); background-attachment:fixed; min-height:100vh; line-height:1.5}
+a{color:var(--mint)}
+button{font:inherit; color:inherit; cursor:pointer}
+input,select,textarea{font:inherit; color:var(--ink)}
+h1{font-size:26px; line-height:1.2; margin:0}
+h2{font-size:19px; margin:0 0 6px}
+h3{font-size:16px; margin:0 0 4px}
+p{margin:0 0 10px}
+.small{font-size:13px; color:var(--muted)}
+.tiny{font-size:12px; color:var(--muted); line-height:1.45}
+.wrap{max-width:560px; margin:0 auto; padding:14px 14px 130px}
+header.top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 4px 14px}
+.logo{display:flex; align-items:center; gap:10px}
+.logo-mark{width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,#f472b6,#ec4899); display:grid; place-items:center; font-size:22px; border:1px solid var(--line2)}
+.logo small{display:block; color:var(--muted); font-size:12px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.65); border:1px solid var(--line); font-size:12.5px; font-weight:700}
+.pill.mint{background:rgba(236,72,153,.12); border-color:rgba(236,72,153,.35); color:var(--mint)}
+.card{background:linear-gradient(160deg, var(--card), var(--card2)); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px; margin-bottom:14px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 32px rgba(190,24,93,.14)}
+.card h2 .sub{display:block; font-size:13px; color:var(--muted); font-weight:400; margin-top:3px}
+.hero{text-align:center; padding:22px 16px 18px; position:relative; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:-40% -20% auto; height:70%; background:radial-gradient(50% 100% at 50% 0%, rgba(236,72,153,.20), transparent 70%); pointer-events:none}
+.ring-wrap{position:relative; width:218px; height:218px; margin:6px auto 4px}
+.ring-wrap svg{transform:rotate(-90deg); width:100%; height:100%}
+.ring-bg{fill:none; stroke:rgba(219,39,119,.15); stroke-width:13}
+.ring-fg{fill:none; stroke:url(#ringGrad); stroke-width:13; stroke-linecap:round; transition:stroke-dashoffset .8s ease}
+.ring-centre{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px}
+.ring-centre .big{font-size:44px; font-weight:800; letter-spacing:-1px; line-height:1}
+.ring-centre .lbl{font-size:13px; color:var(--muted)}
+.timer{display:flex; justify-content:center; gap:8px; margin-top:12px}
+.tcell{background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:14px; padding:9px 0 7px; min-width:64px}
+.tcell b{display:block; font-size:23px; line-height:1}
+.tcell span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+.rank-row{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px}
+.xp-bar{height:9px; background:rgba(219,39,119,.12); border-radius:99px; overflow:hidden; margin-top:12px}
+.xp-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--mint),var(--teal2)); border-radius:99px; transition:width .6s ease}
+.chips{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+.chip{background:rgba(255,255,255,.65); border:1px solid var(--line); border-radius:16px; padding:12px 8px; text-align:center}
+.chip b{display:block; font-size:19px}
+.chip span{font-size:11.5px; color:var(--muted); line-height:1.3; display:block}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--tap); padding:12px 18px; border-radius:16px; border:1px solid var(--line2); background:rgba(255,255,255,.7); font-weight:700; font-size:15.5px; text-align:center; text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#f472b6,#ec4899); border-color:transparent; color:#fff}
+.btn.pink{background:linear-gradient(135deg,#f472b6,#db2777); border-color:transparent; color:#fff}
+.btn.gold{background:linear-gradient(135deg,#F5C86B,#e8a93c); border-color:transparent; color:#2b1d05}
+.btn.ghost{background:transparent}
+.btn.small{min-height:44px; padding:9px 13px; font-size:14px; border-radius:13px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55; cursor:not-allowed}
+nav.tabs{position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:41; width:min(94vw,520px); display:flex; gap:4px; padding:6px;
+  background:rgba(255,241,246,.92); border:1px solid var(--line2); border-radius:22px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 10px 30px rgba(0,0,0,.4)}
+nav.tabs button{flex:1; min-height:48px; border:0; background:transparent; border-radius:16px; font-size:12px; font-weight:700; color:var(--muted); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px}
+nav.tabs button span{font-size:17px; line-height:1}
+nav.tabs button.on{background:rgba(236,72,153,.15); color:var(--mint)}
+.tabpane{display:none}
+.tabpane.on{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.quicklog{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.tile{border:1px solid var(--line); border-radius:18px; padding:14px; background:rgba(255,255,255,.65); text-align:left; min-height:96px}
+.tile b{font-size:15px; display:block}
+.tile .meta{font-size:13px; color:var(--muted); margin-top:4px}
+.tile .badge{display:inline-block; margin-top:8px; font-size:12px; font-weight:700; padding:4px 9px; border-radius:99px; background:rgba(236,72,153,.12); color:var(--mint)}
+.tile .badge.off{background:rgba(219,39,119,.07); color:var(--muted)}
+.bar{height:12px; background:rgba(219,39,119,.12); border-radius:99px; overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,#f472b6,var(--gold)); border-radius:99px; transition:width .6s ease}
+.list-row{display:flex; justify-content:space-between; gap:10px; padding:11px 2px; border-bottom:1px solid rgba(219,39,119,.08); font-size:14.5px}
+.list-row:last-child{border-bottom:0}
+.badge-dot{width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:7px; vertical-align:1px}
+.timeline{position:relative; margin:14px 0 4px; padding-left:22px}
+.timeline::before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:rgba(219,39,119,.20)}
+.tl{position:relative; padding:0 0 16px 10px}
+.tl::before{content:""; position:absolute; left:-19px; top:5px; width:12px; height:12px; border-radius:50%; background:#f9a8d4; border:2px solid var(--muted)}
+.tl.done::before{background:var(--mint); border-color:var(--mint)}
+.tl b{display:block; font-size:14.5px}
+.tl span{font-size:13px; color:var(--muted)}
+.tl .tag{font-size:11px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:.05em}
+.chipset{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.tchip{padding:10px 14px; min-height:44px; border-radius:999px; border:1px solid var(--line2); background:rgba(212,250,253,.07); font-size:14px; font-weight:600}
+.tchip.on{background:rgba(236,72,153,.18); border-color:var(--coral); color:var(--ink)}
+.field{margin-bottom:12px}
+.field label{display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:5px}
+.glass-input, select.glass-input, textarea.glass-input{width:100%; min-height:48px; padding:11px 13px; border-radius:14px; border:1px solid var(--line2); background:rgba(255,255,255,.85); outline:none}
+.glass-input:focus{border-color:var(--mint); box-shadow:0 0 0 3px rgba(236,72,153,.18)}
+textarea.glass-input{min-height:84px; resize:vertical}
+select.glass-input option{background:#fff0f6}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.sheet{position:fixed; inset:0; z-index:60; background:rgba(74,16,48,.55); backdrop-filter:blur(8px); display:none; align-items:flex-end; justify-content:center}
+.sheet.open{display:flex}
+.sheet-card{width:100%; max-width:560px; max-height:94vh; overflow:auto; background:linear-gradient(180deg,#fff0f6,#fce7f3); border:1px solid var(--line2); border-bottom:0; border-radius:26px 26px 0 0; padding:20px 18px 34px; animation:slideup .28s ease}
+@keyframes slideup{from{transform:translateY(30px); opacity:0} to{transform:none; opacity:1}}
+.modal{position:fixed; inset:0; z-index:70; background:rgba(74,16,48,.60); display:none; align-items:center; justify-content:center; padding:16px}
+.modal.open{display:flex}
+.modal-card{width:100%; max-width:520px; max-height:92vh; overflow:auto; background:#fff0f6; border:1px solid var(--line2); border-radius:22px; padding:20px}
+.orb-wrap{text-align:center; padding:10px 0 4px}
+.orb{width:148px; height:148px; margin:10px auto; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fdf2f8, #f9a8d4 32%, #ec4899 68%, #be185d); display:grid; place-items:center; font-weight:800; font-size:15px; color:#fff; transition:transform 1s ease-in-out; box-shadow:0 0 0 14px rgba(236,72,153,.10), 0 0 44px rgba(236,72,153,.30)}
+.orb.in{transform:scale(1.22)}
+.orb.out{transform:scale(.86)}
+.four-d{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.fd{border:1px solid var(--line); border-radius:16px; padding:13px; background:rgba(255,255,255,.65)}
+.fd b{display:block; font-size:14.5px}
+.fd span{font-size:13px; color:var(--muted)}
+.toast-stack{position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:90; width:min(92vw,480px); display:flex; flex-direction:column; gap:8px; pointer-events:none}
+.toast{background:#be185d; border:1px solid rgba(249,168,212,.5); color:var(--ink); border-radius:14px; padding:12px 14px; font-weight:600; box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.theme-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.theme{border:1px solid var(--line); border-radius:16px; padding:12px; text-align:left; background:rgba(255,255,255,.6)}
+.theme.on{border-color:var(--mint); background:rgba(236,72,153,.10)}
+.swatch{height:34px; border-radius:10px; margin-bottom:8px}
+.kv{display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:8px 0; border-bottom:1px solid rgba(219,39,119,.07)}
+.kv:last-child{border:0}
+.kv b{text-align:right}
+.progress-note{background:rgba(245,200,107,.1); border:1px solid rgba(245,200,107,.35); border-radius:14px; padding:12px 13px; font-size:13.5px; margin-top:10px}
+.calm-note{background:rgba(236,72,153,.08); border:1px solid rgba(236,72,153,.25); border-radius:14px; padding:12px 13px; font-size:13.5px; margin-top:10px}
+.warn-note{background:rgba(255,138,122,.09); border:1px solid rgba(255,138,122,.3); border-radius:14px; padding:12px 13px; font-size:13.5px; margin-top:10px}
+details{border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-top:10px; background:rgba(255,255,255,.55)}
+details summary{font-weight:700; cursor:pointer; min-height:32px}
+/* Tap Titans style battle arena */
+.arena{background:linear-gradient(180deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%); border:1px solid rgba(236,72,153,.4); border-radius:20px; padding:16px; overflow:hidden; position:relative}
+.arena-stage{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; min-height:150px; padding:8px 4px 0; position:relative}
+.arena-ground{position:absolute; left:0; right:0; bottom:0; height:34px; background:radial-gradient(ellipse at center, rgba(236,72,153,.20), transparent 70%); border-top:2px solid rgba(236,72,153,.25)}
+.fighter{width:88px; text-align:center; position:relative; z-index:2; animation:hero-bob 1.6s ease-in-out infinite}
+.fighter svg{width:84px; height:96px; filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.fighter.attacking{animation:hero-lunge .35s ease-in-out}
+.enemy{width:104px; text-align:center; position:relative; z-index:2; animation:enemy-float 2.2s ease-in-out infinite; cursor:pointer}
+.enemy svg{width:100px; height:104px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.enemy.hit{animation:enemy-hit .3s ease-in-out}
+.enemy.defeated{animation:enemy-faint .6s ease-in forwards}
+@keyframes hero-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hero-lunge{0%{transform:translateX(0)}40%{transform:translateX(28px) rotate(6deg)}100%{transform:translateX(0)}}
+@keyframes enemy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes enemy-hit{0%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-4deg)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+@keyframes enemy-faint{to{transform:translateY(14px) rotate(90deg); opacity:0}}
+.dmg{position:absolute; top:6px; right:18px; font-size:22px; font-weight:900; color:#FFD166; text-shadow:0 2px 0 rgba(0,0,0,.5); animation:dmg-float .8s ease-out forwards; pointer-events:none; z-index:3}
+@keyframes dmg-float{0%{opacity:1; transform:translateY(0) scale(1)}100%{opacity:0; transform:translateY(-44px) scale(1.3)}}
+.hp-bar{height:14px; border-radius:99px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.2); overflow:hidden; margin-top:10px}
+.hp-bar i{display:block; height:100%; background:linear-gradient(90deg,#FF5A5A,#FF8A7A); transition:width .25s ease}
+.arena-name{font-size:13px; color:var(--muted); text-align:center; margin-top:6px}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+  .orb{transition:none}
+}
+@media (max-width:380px){ .chips{grid-template-columns:1fr 1fr 1fr} .chip b{font-size:16px} .ring-wrap{width:196px; height:196px} }
+</style>
+</head>
+<body>
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<div class="wrap">
+<header class="top">
+  <div class="logo"><div class="logo-mark" aria-hidden="true">♥</div><div><h1>CloudClear Pink</h1><small>Maegan's quit, one day at a time</small></div></div>
+  <span class="pill" id="header-phase-pill">● <span id="header-phase-text">Starting out</span></span>
+</header>
+<main id="app-main">
+
+<!-- TODAY -->
+<section class="tabpane on" id="tab-dashboard" aria-label="Today">
+  <div class="card hero">
+    <div class="rank-row"><span class="pill mint" id="hero-rank-badge">1.0x Rookie</span><span class="pill" id="hero-xp-badge">0 XP</span><span class="pill" id="hero-level-badge">Level 1</span></div>
+    <div class="ring-wrap" role="img" aria-label="Progress to next milestone">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+        <circle class="ring-bg" cx="100" cy="100" r="86"></circle>
+        <circle class="ring-fg" id="hero-ring" cx="100" cy="100" r="86" stroke-dasharray="540.4" stroke-dashoffset="540.4"></circle>
+      </svg>
+      <div class="ring-centre"><div class="big" id="ring-days">0</div><div class="lbl" id="ring-label">days vape free</div><div class="lbl" id="ring-pct">0% to next milestone</div></div>
+    </div>
+    <div class="timer" aria-label="Live quit timer">
+      <div class="tcell"><b id="t-days">00</b><span>Days</span></div>
+      <div class="tcell"><b id="t-hours">00</b><span>Hours</span></div>
+      <div class="tcell"><b id="t-mins">00</b><span>Mins</span></div>
+      <div class="tcell"><b id="t-secs">00</b><span>Secs</span></div>
+    </div>
+    <p class="small" id="hero-next-boss" style="margin-top:12px">Next milestone: 24 hours</p>
+    <div class="xp-bar" aria-hidden="true"><i id="xp-fill" style="width:0%"></i></div>
+    <p class="tiny" id="xp-text" style="margin-top:6px">0 XP to Level 2</p>
+    <div class="chips">
+      <div class="chip"><b id="m-money">£0.00</b><span>Money saved</span></div>
+      <div class="chip"><b id="m-pods">0.0</b><span>Puffs avoided</span></div>
+      <div class="chip"><b id="m-cravings">0</b><span>Cravings beaten</span></div>
+    </div>
+    <p class="tiny" id="m-lifetime" style="margin-top:10px">Lifetime vape free: 0.0 days</p>
+    <button class="btn block" id="btn-slip-home" type="button" style="margin-top:14px">I slipped</button>
+    <button class="btn pink block" id="btn-fight-boss" type="button" style="margin-top:8px">Fight today's boss</button>
+    <p class="tiny" style="text-align:center; margin-top:8px">One slip does not erase you. Log it honestly and carry on, your lifetime total stays.</p>
+  </div>
+
+  <div class="card">
+    <h2>My why <span class="sub">Read this when a craving hits. It is yours, in your words.</span></h2>
+    <p id="dash-why-text" style="font-size:16px; font-weight:600">Clear lungs, steady energy, and keeping my money in my pocket.</p>
+    <button class="btn small ghost" id="btn-edit-why" type="button">Edit my why</button>
+  </div>
+
+  <div class="card">
+    <h2>Breathe through a craving <span class="sub">Most cravings peak and fade in about 3 minutes. Ride this one wave.</span></h2>
+    <div class="orb-wrap">
+      <div class="orb" id="breath-orb">Breathe</div>
+      <p style="font-weight:700; margin:6px 0 2px"><span id="breath-phase-label">Ready when you are</span> <span id="breath-phase-sec"></span></p>
+      <p class="tiny">Breathe in for 4, hold for 7, breathe out for 8. Slow is strong.</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:10px 0">
+      <button class="btn pink small" id="btn-breath-start" type="button">Start breathing</button>
+      <button class="btn small" id="btn-breath-stop" type="button">Pause</button>
+    </div>
+    <button class="btn primary block" id="btn-beat-craving" type="button">I beat this craving (+10 XP)</button>
+    <p class="tiny" style="text-align:center; margin-top:8px">Just tap beat it when the wave passes. That still counts.</p>
+  </div>
+
+  <div class="card">
+    <h2>How are you feeling today? <span class="sub">A quick check-in, no judgement.</span></h2>
+    <div class="chipset" id="mood-chips">
+      <button class="tchip" type="button" data-mood="Steady">Steady</button>
+      <button class="tchip" type="button" data-mood="Good">Good</button>
+      <button class="tchip" type="button" data-mood="Struggling">Struggling</button>
+      <button class="tchip" type="button" data-mood="Proud">Proud</button>
+      <button class="tchip" type="button" data-mood="Tired">Tired</button>
+      <button class="tchip" type="button" data-mood="Stressed">Stressed</button>
+    </div>
+    <p class="small" id="mood-today-text" style="margin-top:10px">No check-in yet today.</p>
+  </div>
+
+</section>
+
+<!-- HEALTH -->
+<section class="tabpane" id="tab-health" aria-label="Health">
+  <div class="card arena">
+    <h2 style="color:#4a1030">Battle arena <span class="sub" style="color:#9d5c7a">Tap the boss to fight it. Every tap is a craving you beat.</span></h2>
+    <p class="small" style="color:#4a1030"><b id="arena-boss-name">The Crave Imp</b> &nbsp;|&nbsp; Level <span id="arena-level">1</span> &nbsp;|&nbsp; Bosses beaten: <span id="arena-defeats">0</span></p>
+    <div class="arena-stage" id="arena-stage">
+      <div class="arena-ground"></div>
+      <div class="fighter" id="arena-hero" aria-label="Your little fighter">
+        <svg viewBox="0 0 84 96" aria-hidden="true"><circle cx="42" cy="22" r="14" fill="#F2C89B"/><path d="M28 22 a14 14 0 0 1 28 0 v-4 h-28 z" fill="#2b3a55"/><rect x="30" y="38" width="24" height="28" rx="8" fill="#ec4899"/><rect x="26" y="40" width="6" height="22" rx="3" fill="#F2C89B"/><rect x="52" y="40" width="6" height="22" rx="3" fill="#F2C89B"/><path d="M54 44 L74 24" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M68 18 L78 28" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/><rect x="34" y="66" width="7" height="20" rx="3" fill="#1e2a3a"/><rect x="43" y="66" width="7" height="20" rx="3" fill="#1e2a3a"/><circle cx="37" cy="20" r="2" fill="#111"/><circle cx="47" cy="20" r="2" fill="#111"/></svg>
+        <div class="arena-name">You</div>
+      </div>
+      <div class="enemy" id="arena-enemy" role="button" tabindex="0" aria-label="Tap the boss to attack">
+        <svg viewBox="0 0 100 104" aria-hidden="true"><ellipse cx="50" cy="58" rx="34" ry="36" fill="#7C3AED"/><ellipse cx="50" cy="58" rx="24" ry="26" fill="#9D5CFF"/><circle cx="38" cy="50" r="7" fill="#fff"/><circle cx="62" cy="50" r="7" fill="#fff"/><circle cx="39" cy="51" r="3.5" fill="#111"/><circle cx="63" cy="51" r="3.5" fill="#111"/><path d="M38 72 Q50 80 62 72" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22 30 L30 48 L16 44 Z" fill="#7C3AED"/><path d="M78 30 L70 48 L84 44 Z" fill="#7C3AED"/><rect x="44" y="92" width="12" height="8" rx="3" fill="#5b21b6"/></svg>
+        <div class="arena-name" id="arena-enemy-name">The Crave Imp</div>
+      </div>
+    </div>
+    <div class="hp-bar"><i id="arena-hp-fill" style="width:100%"></i></div>
+    <p class="tiny" style="color:#4a1030; margin-top:6px">Boss HP: <span id="arena-hp-text">100 / 100</span></p>
+    <button class="btn primary block" id="btn-attack" type="button" style="margin-top:12px">Attack!</button>
+    <p class="tiny" style="color:#9d5c7a; text-align:center; margin-top:8px">Beat a boss for +25 XP. It comes back stronger, you come back stronger too.</p>
+  </div>
+  <div class="card">
+    <h2>Boss fights <span class="sub">Each wave you clear makes the next one easier. A slip feeds the boss, it does not end the game.</span></h2>
+    <p><span class="pill mint" id="health-mult-badge">1.0x Rookie</span></p>
+    <div id="boss-list" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Health timeline <span class="sub">Small wins, in order. Each one unlocks as time passes.</span></h2>
+    <p class="tiny">Honest note: this timeline is smoking-derived, from NHS smoking research. Vaping recovery is similar in some ways, but there is no authoritative vaping-only timeline yet, so do not read these as vaping-specific proof. Your lungs, taste and energy improving is still real.</p>
+    <div class="timeline" id="health-milestones-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Badges <span class="sub">Warm, brief celebrations. No red failure states here.</span></h2>
+    <div id="badges-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Accent themes <span class="sub">Unlocked by clearing boss fights. Your face, your streak, your colours.</span></h2>
+    <div class="theme-grid" id="theme-grid"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="tabpane" id="tab-setup" aria-label="Settings">
+  <div class="card">
+    <h2>Quit setup <span class="sub">Change anything here. Your lifetime total is never touched by these edits.</span></h2>
+    <form id="setup-form">
+      <div class="field"><label for="cfg-quit-date">Quit date and time</label><input class="glass-input" id="cfg-quit-date" type="datetime-local"></div>
+      <div class="grid2">
+        <div class="field"><label for="cfg-daily-spend">Daily vape spend (£)</label><input class="glass-input" id="cfg-daily-spend" type="number" min="0" step="1" value="5"></div>
+        <div class="field"><label for="cfg-daily-puffs">Puffs per day</label><input class="glass-input" id="cfg-daily-puffs" type="number" min="0" step="1" value="3"></div>
+      </div>
+      <div class="field"><label for="cfg-why">My why</label><textarea class="glass-input" id="cfg-why">Clear lungs, steady energy, and keeping my money in my pocket.</textarea></div>
+      <label style="display:flex; gap:10px; align-items:flex-start; font-size:14px; margin-bottom:12px"><input type="checkbox" id="cfg-sounds" checked style="width:22px; height:22px; accent-color:#ec4899; margin-top:2px"> Fun sounds on, a little pop and chime when I tap buttons and move around the app</label>
+      <button class="btn pink block" type="submit">Save settings</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Streak freeze <span class="sub">One slip does not erase you. Use a freeze, keep your streak going.</span></h2>
+    <p id="freeze-text">You have 1 streak freeze available. A freeze keeps your current streak going after a slip, while still logging what happened.</p>
+    <button class="btn gold" id="btn-use-freeze" type="button">Use my streak freeze</button>
+    <p class="tiny">If you have no freeze left, a slip still keeps your lifetime total and your original quit date. Only the current streak restarts, and only from the slip.</p>
+  </div>
+
+  <div class="card">
+    <h2>Slip, not relapse <span class="sub">A slip is one moment. A relapse is going back to vaping every day. They are not the same.</span></h2>
+    <p>Had a slip? Log it honestly, work out what led to it, and carry on. Your lifetime vape-free time stays exactly as it was.</p>
+    <button class="btn" id="btn-open-relapse" type="button">Log a slip</button>
+  </div>
+
+  <div class="card">
+    <h2>Backup and restore <span class="sub">Your data lives only on this phone. Export it now and then, just in case.</span></h2>
+    <p class="small">Export downloads a JSON file with your logs, settings and lifetime total. Keep it somewhere safe.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn pink" id="btn-export-json" type="button">Export backup</button>
+      <button class="btn" id="btn-import-json" type="button">Import backup</button>
+      <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+    </div>
+    <p class="tiny" id="pwa-note" style="margin-top:12px">Offline mode: this page works without internet once opened. Add it to your home screen to install it like an app.</p>
+  </div>
+
+  <div class="card">
+    <h2>Start over <span class="sub">Only if you really mean it. This deletes everything on this phone.</span></h2>
+    <button class="btn" id="btn-reset-all" type="button">Reset all CloudClear data</button>
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-tab="tab-dashboard" class="on"><span>◉</span>Today</button>
+  <button type="button" data-tab="tab-health"><span>♥</span>Health</button>
+  <button type="button" data-tab="tab-setup"><span>⚙</span>Settings</button>
+</nav>
+
+<!-- RELAPSE / SLIP MODAL -->
+<div class="modal" id="modal-relapse" role="dialog" aria-modal="true" aria-label="Log a slip">
+  <div class="modal-card">
+    <h2 id="relapse-modal-title">A slip, not a reset</h2>
+    <p>Your lifetime vape-free time is safe. It stays banked, and your original quit date stays too. Only the current streak restarts, and only if you do not use a freeze.</p>
+    <div class="warn-note" id="relapse-streak-loss"></div>
+    <div class="field" style="margin-top:12px"><label for="slip-trigger">What happened just before?</label><select class="glass-input" id="slip-trigger"><option>Stress</option><option>Coffee</option><option>Alcohol</option><option>Social</option><option>Driving</option><option>After a meal</option><option>Bedtime</option><option>Boredom</option><option>Work</option><option>Seeing my vape</option><option>Something else</option></select></div>
+    <div class="field"><label for="slip-note">What will you do differently next time? (your plan for next time)</label><textarea class="glass-input" id="slip-note" placeholder="e.g. Next time I feel stressed I will step outside and breathe first."></textarea></div>
+    <label style="display:flex; gap:10px; align-items:flex-start; font-size:14px"><input type="checkbox" id="slip-use-freeze" style="width:22px; height:22px; accent-color:#F5C86B; margin-top:2px"> Use my streak freeze, if I have one, and keep my current streak going</label>
+    <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap">
+      <button class="btn primary" id="btn-confirm-relapse" type="button">Log slip and carry on</button>
+      <button class="btn ghost" id="btn-cancel-relapse" type="button">Not now</button>
+    </div>
+    <p class="tiny" style="margin-top:10px" id="relapse-cash-burn"></p>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="modal" id="modal-onboarding" role="dialog" aria-modal="true" aria-label="Welcome to CloudClear">
+  <div class="modal-card">
+    <h2 id="onboard-title">Welcome, Maegan</h2>
+    <p>This is your own pink tracker, just for you. Put in your quit date, what you spent a day and how many puffs a day, then begin. Nothing is shared, nothing is shaming, and a slip never erases your progress. No patches or spray here, just the timer.</p>
+    <form id="onboarding-form">
+      <div class="field"><label for="ob-quit-date">When did you quit?</label><input class="glass-input" id="ob-quit-date" type="datetime-local" required></div>
+      <div class="grid2">
+        <div class="field"><label for="ob-spend">Daily vape spend (£)</label><input class="glass-input" id="ob-spend" type="number" min="0" step="0.5" value="5"></div>
+        <div class="field"><label for="ob-pods">Puffs per day</label><input class="glass-input" id="ob-pods" type="number" min="0" step="1" value="20"></div>
+      </div>
+      <div class="field"><label for="ob-why">My why</label><textarea class="glass-input" id="ob-why">Clear lungs, steady energy, and keeping my money in my pocket.</textarea></div>
+      <button class="btn primary block" type="submit">Start my quit</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var STORAGE_KEY='cloudclear_maegan_v1';
+var MS_MIN=60000, MS_HOUR=3600000, MS_DAY=86400000, MS_WEEK=604800000;
+var BOSS_FIGHTS=[
+ {id:'wave1',name:'Wave 1: The 24-Hour Wall',hours:24,mult:1.25,rank:'Daybreaker',unlockTheme:'rose',reward:'Unlocks 1.25x and Rose Pink theme'},
+ {id:'wave2',name:'Wave 2: 72-Hour Peak Nicotine Purge',hours:72,mult:1.5,rank:'Iron Lungs',unlockTheme:'blush',reward:'Unlocks 1.5x and Blush Pink theme'},
+ {id:'wave3',name:'Wave 3: First Smoke-Free Weekend',hours:168,mult:1.75,rank:'Weekend Warrior',unlockTheme:'lilac',reward:'Unlocks 1.75x and Lilac theme'},
+ {id:'wave4',name:'Wave 4: 14-Day Habit Breaker',hours:336,mult:2,rank:'Habit Breaker',unlockTheme:null,reward:'Unlocks 2.0x and Habit Mastery badge'},
+ {id:'wave5',name:'Wave 5: 30-Day Full System Reset',hours:720,mult:2.5,rank:'Unbreakable',unlockTheme:null,reward:'Unlocks 2.5x and Unbreakable rank'}
+];
+var MILESTONES=[
+ {label:'24 hours vape free',hours:24,badge:'First Day'},
+ {label:'3 days: withdrawal peak passed',hours:72,badge:'Peak Survivor'},
+ {label:'1 week vape free',hours:168,badge:'Week Warrior'},
+ {label:'14 days: habit breaking',hours:336,badge:'Habit Breaker'},
+ {label:'28 days: 5x more likely to stay quit (NHS)',hours:672,badge:'28 Day Star'},
+ {label:'3 months vape free',hours:2160,badge:'Quarter Clear'},
+ {label:'1 year vape free',hours:8760,badge:'One Year Clear'}
+];
+var HEALTH=[
+ {label:'Heart rate and blood pressure start to drop',ms:20*MS_MIN,when:'20 minutes'},
+ {label:'Carbon monoxide in blood halved, oxygen recovering',ms:8*MS_HOUR,when:'8 hours'},
+ {label:'Carbon monoxide at non-smoker level, taste and smell improving',ms:48*MS_HOUR,when:'48 hours'},
+ {label:'Bronchial tubes relax, breathing easier, energy increasing',ms:72*MS_HOUR,when:'72 hours'},
+ {label:'Circulation improves, blood pumping much better',ms:14*MS_DAY,when:'2 to 12 weeks'},
+ {label:'Coughs and wheezing improving, lung function up by up to 10%',ms:90*MS_DAY,when:'3 to 9 months'},
+ {label:'Risk of heart attack halved compared with a smoker',ms:365*MS_DAY,when:'1 year'},
+ {label:'Risk of death from lung cancer halved compared with a smoker',ms:3650*MS_DAY,when:'10 years'}
+];
+var THEMES={
+ auto:{id:'auto',name:'Reactive Auto',sub:'Shifts with your streak',swatch:'linear-gradient(135deg,#f9a8d4,#ec4899,#be185d)',req:null},
+ rose:{id:'rose',name:'Rose Pink',sub:'Wave 1 unlock',swatch:'linear-gradient(135deg,#f472b6,#ec4899)',req:'wave1',p1:'#f472b6',p2:'#ec4899',p3:'#be185d',accent:'#ec4899',soft:'rgba(236,72,153,.2)',border:'rgba(236,72,153,.48)'},
+ blush:{id:'blush',name:'Blush Pink',sub:'Wave 2 unlock',swatch:'linear-gradient(135deg,#fbcfe8,#f9a8d4)',req:'wave2',p1:'#f9a8d4',p2:'#f472b6',p3:'#ec4899',accent:'#db2777',soft:'rgba(244,114,182,.2)',border:'rgba(219,39,119,.48)'},
+ lilac:{id:'lilac',name:'Lilac',sub:'Wave 3 unlock',swatch:'linear-gradient(135deg,#c084fc,#ec4899)',req:'wave3',p1:'#c084fc',p2:'#a855f7',p3:'#ec4899',accent:'#a855f7',soft:'rgba(168,85,247,.22)',border:'rgba(168,85,247,.5)'}
+};
+function createDefaultState(){return{
+ onboarded:false, currentStreakStart:Date.now(), bankedVapeFreeMs:0,
+ dailySpendGbp:5, dailyPuffs:20,
+ myWhy:'Clear lungs, steady energy, and keeping my money in my pocket.',
+ selectedTheme:'auto', unlockedThemes:['auto'], cravingsDefeated:0, xp:0, slipsCount:0,
+ slipLogs:[], cravingLogs:[], moodLog:[], lastMood:'',
+ soundsOn:true, streakFreezes:1, freezeUsed:0,
+ battle:{hp:100, max:100, level:1, defeats:0},
+ lastCheckin:''
+};}
+function loadState(){
+ var d=createDefaultState();
+ try{
+  var raw=localStorage.getItem(STORAGE_KEY); if(!raw) return d;
+  var p=JSON.parse(raw); if(!p||typeof p!=='object') return d;
+  var s={}; Object.keys(d).forEach(function(k){ s[k]=(p[k]===undefined? d[k] : p[k]); });
+  s.goal={name:(p.goal&&p.goal.name)||d.goal.name, cost:Number((p.goal&&p.goal.cost)||d.goal.cost)||120};
+  ['cravingLogs','slipLogs','moodLog','unlockedThemes'].forEach(function(k){ if(!Array.isArray(s[k])) s[k]=d[k].slice(); });
+  if(typeof s.streakFreezes!=='number') s.streakFreezes=1;
+  if(typeof s.freezeUsed!=='number') s.freezeUsed=0;
+  if(typeof s.soundsOn!=='boolean') s.soundsOn=true;
+  if(!s.battle || typeof s.battle!=='object') s.battle={hp:100, max:100, level:1, defeats:0};
+  return s;
+ }catch(e){ return d; }
+}
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+var state=loadState();
+function $(id){ return document.getElementById(id); }
+function todayKey(dt){ dt=dt||new Date(); var m=String(dt.getMonth()+1).padStart(2,'0'), d=String(dt.getDate()).padStart(2,'0'); return dt.getFullYear()+'-'+m+'-'+d; }
+function toLocal(ts){ var d=new Date(ts), p=function(n){return String(n).padStart(2,'0');}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
+function ago(ts){ var diff=Math.max(0,Date.now()-ts), m=Math.floor(diff/MS_MIN); if(m<1) return 'Just now'; if(m<60) return m+'m ago'; var h=Math.floor(m/60); if(h<24) return h+'h '+(m%60)+'m ago'; return Math.floor(h/24)+'d ago'; }
+function shortTime(ts){ var d=new Date(ts); return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+', '+d.toLocaleDateString([],{month:'short',day:'numeric'}); }
+function toast(msg){ var s=$('toast-stack'), el=document.createElement('div'); el.className='toast'; el.textContent=msg; s.appendChild(el); setTimeout(function(){ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(function(){ el.remove(); },320); },2600); }
+function haptic(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||25); }catch(e){} }
+/* Fun satisfying sounds, all made in the browser, no audio files needed. */
+var audioCtx=null;
+function playTone(freq, dur, type, vol, delay, slideTo){
+ try{
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  var t=audioCtx.currentTime+(delay||0);
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol||0.12, t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.05);
+ }catch(e){}
+}
+function playSound(name){
+ if(!state || state.soundsOn===false) return;
+ if(name==='pop'){ playTone(520, 0.09, 'sine', 0.14, 0, 880); }
+ else if(name==='whoosh'){ playTone(300, 0.16, 'sine', 0.08, 0, 720); }
+ else if(name==='chime'){ playTone(523, 0.18, 'sine', 0.12); playTone(659, 0.18, 'sine', 0.12, 0.09); playTone(784, 0.28, 'sine', 0.12, 0.18); }
+ else if(name==='soft'){ playTone(392, 0.25, 'sine', 0.08); playTone(330, 0.35, 'sine', 0.08, 0.14); }
+ else if(name==='calm'){ playTone(440, 0.2, 'sine', 0.09); playTone(554, 0.3, 'sine', 0.09, 0.12); }
+}
+document.addEventListener('click', function(e){
+ var el=e.target && e.target.closest ? e.target.closest('button, [data-tab], summary, input, select, textarea') : null;
+ if(!el) return;
+ var id=el.id||'';
+ if(el.hasAttribute('data-tab')) playSound('whoosh');
+ else if(id==='btn-slip-home' || id==='btn-open-relapse' || id==='btn-confirm-relapse') playSound('soft');
+ else if(el.tagName==='BUTTON') playSound('pop');
+ haptic(12);
+});
+function elapsedMs(){ return Math.max(0, Date.now()-state.currentStreakStart); }
+function totalMs(){ return Math.max(0, state.bankedVapeFreeMs + elapsedMs()); }
+function grossMoney(){ return (totalMs()/MS_DAY)*(Number(state.dailySpendGbp)||0); }
+function netMoney(){ return grossMoney(); }
+function podsAvoided(){ return (totalMs()/MS_DAY)*(Number(state.dailyPuffs)||0); }
+function levelInfo(){ var lvl=Math.floor(state.xp/100)+1, into=state.xp%100; return {level:lvl, into:into, need:100-into}; }
+function bossStatus(){
+ var hrs=elapsedMs()/MS_HOUR, mult=1, rank='Rookie', next=null, changed=false;
+ BOSS_FIGHTS.forEach(function(b){ if(hrs>=b.hours){ mult=b.mult; rank=b.rank; if(b.unlockTheme && state.unlockedThemes.indexOf(b.unlockTheme)<0){ state.unlockedThemes.push(b.unlockTheme); changed=true; } } else if(!next){ next=b; } });
+ if(changed) saveState();
+ return {mult:mult, rank:rank, next:next, hrs:hrs};
+}
+
+
+
+function awardXp(n, msg){ state.xp=(state.xp||0)+n; saveState(); if(msg) toast(msg+' (+'+n+' XP)'); }
+
+function renderLive(){
+ var el=elapsedMs(), tot=totalMs();
+ var d=Math.floor(el/MS_DAY), h=Math.floor(el%MS_DAY/MS_HOUR), m=Math.floor(el%MS_HOUR/MS_MIN), s=Math.floor(el%MS_MIN/1000);
+ var pad=function(n){ return String(n).padStart(2,'0'); };
+ $('t-days').textContent=pad(d); $('t-hours').textContent=pad(h); $('t-mins').textContent=pad(m); $('t-secs').textContent=pad(s);
+ var bs=bossStatus(), li=levelInfo();
+ $('hero-rank-badge').textContent=bs.mult.toFixed(2).replace(/\.00$/,'.0')+'x '+bs.rank;
+ $('hero-xp-badge').textContent=state.xp+' XP';
+ $('hero-level-badge').textContent='Level '+li.level;
+ $('health-mult-badge').textContent=bs.mult.toFixed(2).replace(/\.00$/,'.0')+'x '+bs.rank;
+ $('xp-fill').style.width=li.into+'%';
+ $('xp-text').textContent=li.into+' / 100 XP to Level '+(li.level+1);
+ var nextMs=MILESTONES.find(function(x){ return el < x.hours*MS_HOUR; });
+ var pct=0, label='All milestones cleared';
+ if(nextMs){ var prevMs=MILESTONES[MILESTONES.indexOf(nextMs)-1]; var start=prevMs? prevMs.hours*MS_HOUR : 0; pct=Math.min(100, Math.round(((el-start)/(nextMs.hours*MS_HOUR-start))*100)); label=nextMs.label; $('hero-next-boss').textContent='Next milestone: '+label; }
+ else { pct=100; $('hero-next-boss').textContent='All milestones cleared. You did it.'; }
+ $('ring-days').textContent=String(Math.floor(tot/MS_DAY));
+ $('ring-label').textContent=Math.floor(tot/MS_DAY)===1?'day vape free':'days vape free';
+ $('ring-pct').textContent=pct+'% to next milestone';
+ $('hero-ring').style.strokeDashoffset=String(540.4*(1-pct/100));
+ $('m-money').textContent='£'+netMoney().toFixed(2);
+ $('m-pods').textContent=podsAvoided().toFixed(1);
+ $('m-cravings').textContent=String(state.cravingsDefeated||0);
+ $('m-lifetime').textContent='Lifetime vape free: '+(tot/MS_DAY).toFixed(1)+' days'+(state.slipsCount? '  |  '+state.slipsCount+' slip(s) logged, lifetime kept' : '');
+ var phase='Starting out';
+ if(el>=168*MS_HOUR) phase='Clear System'; else if(el>=48*MS_HOUR) phase='Breaking Through'; else if(el>=24*MS_HOUR) phase='First Day Done';
+ $('header-phase-text').textContent=phase;
+
+}
+
+
+
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+
+
+
+/* Tap Titans style battle arena */
+var ARENA_ENEMIES=['The Crave Imp','Nicotine Phantom','Stress Gremlin','The Vape Cloud','Craving King','The Midnight Urge'];
+function arenaEnemyName(){ return ARENA_ENEMIES[(state.battle.level-1)%ARENA_ENEMIES.length]; }
+function renderArena(){
+ if(!state.battle) state.battle={hp:100, max:100, level:1, defeats:0};
+ $('arena-boss-name').textContent=arenaEnemyName();
+ $('arena-enemy-name').textContent=arenaEnemyName();
+ $('arena-level').textContent=state.battle.level;
+ $('arena-defeats').textContent=state.battle.defeats;
+ $('arena-hp-fill').style.width=Math.max(0, Math.round(state.battle.hp/state.battle.max*100))+'%';
+ $('arena-hp-text').textContent=Math.max(0, state.battle.hp)+' / '+state.battle.max;
+}
+function attackBoss(){
+ var hero=$('arena-hero'), enemy=$('arena-enemy'), stage=$('arena-stage');
+ var dmg=8+Math.floor(Math.random()*8);
+ state.battle.hp=Math.max(0, state.battle.hp-dmg);
+ hero.classList.remove('attacking'); void hero.offsetWidth; hero.classList.add('attacking');
+ enemy.classList.remove('hit'); void enemy.offsetWidth; enemy.classList.add('hit');
+ playTone(700, 0.08, 'square', 0.06, 0, 300);
+ var num=document.createElement('div'); num.className='dmg'; num.textContent='-'+dmg; stage.appendChild(num);
+ setTimeout(function(){ num.remove(); }, 850);
+ haptic(20);
+ if(state.battle.hp<=0){
+  enemy.classList.add('defeated');
+  state.xp=(state.xp||0)+25; state.battle.defeats++;
+  toast('Boss beaten! +25 XP. The next one is stronger, so are you.');
+  playSound('chime');
+  setTimeout(function(){
+   state.battle.level++; state.battle.max=100+(state.battle.level-1)*25; state.battle.hp=state.battle.max;
+   enemy.classList.remove('defeated'); saveState(); renderAll();
+  }, 650);
+ }
+ saveState(); renderArena(); renderLive();
+}
+function renderHealth(){
+ renderArena();
+ var el=elapsedMs();
+ $('boss-list').innerHTML=BOSS_FIGHTS.map(function(b){
+  var done=el>=b.hours*MS_HOUR;
+  var left=b.hours-el/MS_HOUR;
+  return '<div class="list-row"><span><b>'+(done?'✓ ':'')+escapeHtml(b.name)+'</b><br><span class="tiny">'+escapeHtml(b.reward)+'</span></span><b>'+(done?'Cleared':(left>=24? (left/24).toFixed(1)+'d left' : left.toFixed(1)+'h left'))+'</b></div>';
+ }).join('');
+ $('health-milestones-list').innerHTML=HEALTH.map(function(h){
+  var done=totalMs()>=h.ms;
+  return '<div class="tl'+(done?' done':'')+'"><b>'+escapeHtml(h.when)+'  '+(done?'<span class="tag">Unlocked</span>':'')+'</b><span>'+escapeHtml(h.label)+'</span></div>';
+ }).join('');
+ var badges=MILESTONES.map(function(m){ var done=el>=m.hours*MS_HOUR; return '<div class="list-row"><span>'+(done?'★ ':'○ ')+escapeHtml(m.badge)+'  |  '+escapeHtml(m.label)+'</span><b>'+(done?'Earned':'Not yet')+'</b></div>'; }).join('');
+ $('badges-list').innerHTML=badges;
+ var grid=$('theme-grid');
+ grid.innerHTML=Object.keys(THEMES).map(function(k){
+  var t=THEMES[k], unlocked=!t.req || state.unlockedThemes.indexOf(k)>=0, on=state.selectedTheme===k;
+  return '<button class="theme'+(on?' on':'')+'" type="button" data-theme="'+k+'" '+(unlocked?'':'disabled')+'><div class="swatch" style="background:'+t.swatch+'"></div><b>'+escapeHtml(t.name)+'</b><br><span class="tiny">'+escapeHtml(t.sub)+(unlocked?'':'  |  Locked')+'</span></button>';
+ }).join('');
+ grid.querySelectorAll('[data-theme]').forEach(function(b){ b.addEventListener('click', function(){ state.selectedTheme=b.getAttribute('data-theme'); saveState(); applyTheme(); renderHealth(); toast('Theme changed'); }); });
+}
+function applyTheme(){
+ var root=document.documentElement, el=elapsedMs();
+ var p1='#ec4899', p2='#f472b6', p3='#be185d', accent='#db2777';
+ if(el>=168*MS_HOUR){ p1='#a855f7'; p2='#c084fc'; }
+ else if(el>=48*MS_HOUR){ p1='#ec4899'; p2='#f472b6'; }
+ var custom=THEMES[state.selectedTheme];
+ if(state.selectedTheme!=='auto' && custom && custom.p1){ p1=custom.p1; p2=custom.p2; p3=custom.p3; accent=custom.accent; }
+ root.style.setProperty('--accent', accent);
+ root.style.setProperty('--teal', p1);
+}
+function renderAll(){ renderLive(); renderHealth(); applyTheme(); renderMood();
+ $('dash-why-text').textContent=state.myWhy;
+ $('freeze-text').textContent='You have '+(state.streakFreezes-state.freezeUsed)+' streak freeze(s) available. A freeze keeps your current streak going after a slip, while still logging what happened.';
+}
+
+/* Breathing timer (4-7-8) and mood check-in, just for Maegan */
+var breathTimer=null, breathStep=0, breathSec=0;
+var BREATH_STEPS=[{label:'Inhale',secs:4,cls:'in'},{label:'Hold',secs:7,cls:'in'},{label:'Breathe out',secs:8,cls:'out'}];
+function breathShow(){
+  var st=BREATH_STEPS[breathStep];
+  $('breath-phase-label').textContent=st.label;
+  $('breath-phase-sec').textContent=breathSec+'s';
+  var orb=$('breath-orb'); orb.classList.remove('in','out'); if(st.cls) orb.classList.add(st.cls);
+  orb.textContent=st.label;
+}
+function breathStop(){
+  if(breathTimer){ clearInterval(breathTimer); breathTimer=null; }
+  $('breath-phase-label').textContent='Paused. Well done for pausing.';
+  $('breath-phase-sec').textContent='';
+  var orb=$('breath-orb'); orb.classList.remove('in','out'); orb.textContent='Breathe';
+}
+$('btn-breath-start').addEventListener('click', function(){
+  if(breathTimer) return;
+  breathStep=0; breathSec=BREATH_STEPS[0].secs; breathShow(); playSound('calm');
+  breathTimer=setInterval(function(){
+    breathSec--;
+    if(breathSec<=0){
+      breathStep=(breathStep+1)%BREATH_STEPS.length;
+      breathSec=BREATH_STEPS[breathStep].secs;
+    }
+    breathShow();
+  }, 1000);
+});
+$('btn-breath-stop').addEventListener('click', breathStop);
+$('btn-beat-craving').addEventListener('click', function(){
+  breathStop();
+  state.cravingsDefeated=(state.cravingsDefeated||0)+1;
+  state.cravingLogs.push({ts:Date.now()});
+  awardXp(10, 'Craving beaten');
+  renderAll();
+});
+function renderMood(){
+  var el=$('mood-today-text');
+  if(state.lastMood && state.lastCheckin===todayKey()){
+    el.textContent='Today: '+state.lastMood+'.';
+  } else {
+    el.textContent='No check-in yet today.';
+  }
+  document.querySelectorAll('#mood-chips [data-mood]').forEach(function(b){
+    b.classList.toggle('on', state.lastMood===b.getAttribute('data-mood') && state.lastCheckin===todayKey());
+  });
+}
+document.querySelectorAll('#mood-chips [data-mood]').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.lastMood=b.getAttribute('data-mood');
+    state.lastCheckin=todayKey();
+    state.moodLog.push({ts:Date.now(), mood:state.lastMood});
+    saveState(); renderMood(); toast('Feeling '+state.lastMood+' today. Noted.');
+  });
+});
+
+/* Tabs */
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+ btn.addEventListener('click', function(){
+  document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('on'); });
+  $(btn.getAttribute('data-tab')).classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+ });
+});
+function showTab(id){ document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===id); }); document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.toggle('on', p.id===id); }); window.scrollTo({top:0, behavior:'smooth'}); }
+$('btn-attack').addEventListener('click', attackBoss);
+$('arena-enemy').addEventListener('click', attackBoss);
+$('btn-fight-boss').addEventListener('click', function(){ showTab('tab-health'); });
+
+/* Slip */
+
+$('btn-open-relapse').addEventListener('click', function(){ $('relapse-streak-loss').textContent='Current streak at risk: '+Math.floor(elapsedMs()/MS_DAY)+' day(s) in this streak. Lifetime total ('+(totalMs()/MS_DAY).toFixed(1)+' days) is never reset.'; $('relapse-cash-burn').textContent='If you go back to vaping every day, that costs about £'+((Number(state.dailySpendGbp)||0)*7).toFixed(2)+' a week. One slip does not do that. Keep going.'; $('modal-relapse').classList.add('open'); });
+$('btn-slip-home').addEventListener('click', function(){ $('btn-open-relapse').click(); });
+$('btn-cancel-relapse').addEventListener('click', function(){ $('modal-relapse').classList.remove('open'); });
+$('btn-confirm-relapse').addEventListener('click', function(){
+ var useFreeze=$('slip-use-freeze').checked && (state.streakFreezes-state.freezeUsed)>0;
+ var trig=$('slip-trigger').value, note=$('slip-note').value.trim();
+ state.slipLogs.push({ts:Date.now(), trigger:trig, note:note, freezeUsed:useFreeze});
+ state.slipsCount=(state.slipsCount||0)+1;
+ if(useFreeze){ state.freezeUsed++; toast('Slip logged. Streak freeze used, your streak keeps going.'); }
+ else {
+  state.bankedVapeFreeMs=totalMs();
+  state.currentStreakStart=Date.now();
+  toast('Slip logged. Lifetime kept, streak restarts from now. You are still in this.');
+ }
+ $('slip-note').value=''; $('slip-use-freeze').checked=false;
+ saveState(); renderAll(); $('modal-relapse').classList.remove('open');
+});
+$('btn-use-freeze').addEventListener('click', function(){
+ if(state.streakFreezes-state.freezeUsed<=0){ toast('No freezes left. A slip still keeps your lifetime total.'); return; }
+ toast('Freeze ready. It will be offered automatically when you log a slip.');
+});
+
+/* Settings */
+function fillSettings(){
+ $('cfg-quit-date').value=toLocal(state.currentStreakStart);
+ $('cfg-daily-spend').value=state.dailySpendGbp; $('cfg-daily-puffs').value=state.dailyPuffs;
+ $('cfg-why').value=state.myWhy;
+ $('cfg-sounds').checked=state.soundsOn!==false;
+}
+$('setup-form').addEventListener('submit', function(e){
+ e.preventDefault();
+ var q=new Date($('cfg-quit-date').value).getTime();
+ if(!isNaN(q) && q<=Date.now()){ state.bankedVapeFreeMs=0; state.currentStreakStart=q; }
+ state.dailySpendGbp=Math.max(0, Number($('cfg-daily-spend').value)||0);
+ state.dailyPuffs=Math.max(0, Number($('cfg-daily-puffs').value)||0);
+ state.myWhy=$('cfg-why').value.trim()||state.myWhy;
+ state.soundsOn=$('cfg-sounds').checked;
+ saveState(); renderAll(); fillSettings(); toast('Settings saved.');
+});
+$('btn-export-json').addEventListener('click', function(){
+ var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cloudclear-backup-'+todayKey()+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+ toast('Backup downloaded.');
+});
+$('btn-import-json').addEventListener('click', function(){ $('import-file-input').click(); });
+$('import-file-input').addEventListener('change', function(e){
+ var f=e.target.files && e.target.files[0]; if(!f) return;
+ var r=new FileReader();
+ r.onload=function(){
+  try{ var imp=JSON.parse(r.result); if(!imp||typeof imp!=='object') throw new Error('bad file');
+   var d=createDefaultState(); state={}; Object.keys(d).forEach(function(k){ state[k]=(imp[k]===undefined? d[k] : imp[k]); });
+   state.onboarded=true; saveState(); renderAll(); fillSettings(); toast('Backup imported.');
+  }catch(err){ toast('That file could not be imported.'); }
+ };
+ r.readAsText(f); e.target.value='';
+});
+$('btn-reset-all').addEventListener('click', function(){
+ if(!confirm('Reset all CloudClear data on this phone? This cannot be undone. Export a backup first if you want to keep it.')) return;
+ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+ state=createDefaultState(); saveState(); location.reload();
+});
+
+/* Onboarding */
+function maybeOnboard(){
+ if(state.onboarded) return;
+ $('ob-quit-date').value=toLocal(state.currentStreakStart);
+ $('modal-onboarding').classList.add('open');
+}
+$('onboarding-form').addEventListener('submit', function(e){
+ e.preventDefault();
+ var q=new Date($('ob-quit-date').value).getTime(); if(!isNaN(q) && q<=Date.now()) state.currentStreakStart=q;
+ state.dailySpendGbp=Math.max(0, Number($('ob-spend').value)||0);
+ state.dailyPuffs=Math.max(0, Number($('ob-pods').value)||0);
+ state.myWhy=$('ob-why').value.trim()||state.myWhy;
+ state.onboarded=true; saveState(); renderAll(); fillSettings();
+ $('modal-onboarding').classList.remove('open'); toast('Welcome. Day one starts now.');
+});
+
+/* PWA: service worker, guarded. On GitHub Pages a single file has no worker file to register, so this fails quietly by design. */
+if('serviceWorker' in navigator){
+ try{
+  var swCode="self.addEventListener('install',function(e){self.skipWaiting();});self.addEventListener('fetch',function(e){});";
+  var swUrl=URL.createObjectURL(new Blob([swCode],{type:'text/javascript'}));
+  navigator.serviceWorker.register(swUrl).catch(function(){ /* offline still works via localStorage, no worker needed */ });
+ }catch(e){ /* ignore */ }
+}
+renderAll(); fillSettings(); maybeOnboard();
+setInterval(renderLive, 1000);
+})();
+</script>
+</body>
+</html>
